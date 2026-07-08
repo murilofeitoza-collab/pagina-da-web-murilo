@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skatistas do Mundo</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#111827,#1E3A8A,#0F172A);
+    color:white;
+}
+
+header{
+    text-align:center;
+    padding:40px;
+    background:#FF6B00;
+    color:white;
+    box-shadow:0 5px 15px rgba(0,0,0,.4);
+}
+
+header h1{
+    font-size:3rem;
+}
+
+header p{
+    margin-top:10px;
+    font-size:1.2rem;
+}
+
+main{
+    max-width:1000px;
+    margin:30px auto;
+    display:grid;
+    gap:25px;
+    padding:20px;
+}
+
+article{
+    display:flex;
+    gap:20px;
+    background:#1F2937;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 20px rgba(0,0,0,.4);
+    transition:.3s;
+}
+
+article:hover{
+    transform:translateY(-8px);
+}
+
+img{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+}
+
+.conteudo{
+    padding:20px;
+}
+
+.conteudo h2{
+    color:#FFA500;
+    margin-bottom:10px;
+}
+
+.artigo-autor{
+    color:#00E5FF;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+button{
+    margin-top:15px;
+    border:none;
+    background:#374151;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:18px;
+    margin-right:10px;
+    transition:.3s;
+}
+
+button:hover{
+    background:#FF6B00;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#111827;
+    margin-top:30px;
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>🛹 Skatistas do Mundo</h1>
+    <p>Conheça a história, curiosidades e os maiores nomes do skate mundial.</p>
+</header>
+
+<main>
+
+    <article>
+
+        <img src="a.jpg" alt="Tony Hawk">
+
+        <div class="conteudo">
+
+            <h2>Tony Hawk: uma lenda do skate</h2>
+
+            <p class="artigo-autor">
+                Por: Murilo
+            </p>
+
+            <p>
+                Tony Hawk é considerado um dos maiores skatistas da história.
+                Em 1999 ele realizou a histórica manobra 900°, tornando-se o
+                primeiro atleta a acertá-la em uma competição oficial. Seu nome
+                também ficou famoso pela série de jogos "Tony Hawk's Pro Skater".
+            </p>
+
+            <button class="like">👍 <span>0</span></button>
+            <button class="idea">⭐ <span>0</span></button>
+
+        </div>
+
+    </article>
+
+    <article>
+
+        <img src="b.webp" alt="Rayssa Leal">
+
+        <div class="conteudo">
+
+            <h2>Curiosidades sobre o skate</h2>
+
+            <p class="artigo-autor">
+                Por: Murilo
+            </p>
+
+            <p>
+                🛹 O skate surgiu na Califórnia na década de 1950, criado por
+                surfistas que queriam praticar quando não havia ondas.<br><br>
+
+                🏅 O esporte estreou nas Olimpíadas em 2021 e conquistou milhões
+                de novos fãs ao redor do mundo.<br><br>
+
+                🇧🇷 A brasileira Rayssa Leal, conhecida como "Fadinha", tornou-se
+                uma das principais estrelas do skate mundial ainda na adolescência.
+            </p>
+
+            <button class="like">👍 <span>0</span></button>
+            <button class="idea">⭐ <span>0</span></button>
+
+        </div>
+
+    </article>
+
+</main>
+
+<footer>
+    <p>© 2026 - Skatistas do Mundo | Autor: Murilo</p>
+</footer>
+
+<script>
+const botoes = document.querySelectorAll("button");
+
+botoes.forEach(function(botao){
+
+    let clicou = false;
+
+    botao.addEventListener("click", function(){
+
+        let numero = botao.querySelector("span");
+
+        if(!clicou){
+            numero.textContent = parseInt(numero.textContent) + 1;
+            clicou = true;
+        }else{
+            numero.textContent = parseInt(numero.textContent) - 1;
+            clicou = false;
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>
